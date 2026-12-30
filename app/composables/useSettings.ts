@@ -17,13 +17,8 @@ export default function useSettings() {
       angular: { name: 'Angular', versions: ['12'] },
     };
   });
-  const currentFrameworks = useState<FrameworkName[]>(
-    'currentFrameworks',
-    () => ['react', 'vue']
-  );
-  const currentFrameworksAmount = computed(
-    () => currentFrameworks.value.length
-  );
+  const currentFrameworks = useState<FrameworkName[]>('currentFrameworks', () => ['react', 'vue']);
+  const currentFrameworksAmount = computed(() => currentFrameworks.value.length);
 
   return {
     hasLineNumbers,

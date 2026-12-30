@@ -94,13 +94,13 @@ onMounted(() => {
         <button
           v-for="item in toc"
           :key="item.id"
-          @click="scrollToSection(item.id)"
           class="block w-full text-left text-sm transition-all duration-200 px-4 cursor-pointer"
           :class="
             activeId === item.id
               ? 'font-medium bg-elevated py-2 opacity-100 border-r-1'
               : 'pr-4 opacity-80 hover:opacity-100'
           "
+          @click="scrollToSection(item.id)"
         >
           {{ item.text }}
         </button>
@@ -129,14 +129,14 @@ onMounted(() => {
               <button
                 v-for="item in toc"
                 :key="item.id"
+                class="block w-full text-left text-sm transition-all duration-200 px-3 py-2 rounded cursor-pointer"
+                :class="activeId === item.id ? 'font-medium bg-elevated' : 'hover:bg-elevated/50'"
                 @click="
                   () => {
                     scrollToSection(item.id);
                     close();
                   }
                 "
-                class="block w-full text-left text-sm transition-all duration-200 px-3 py-2 rounded cursor-pointer"
-                :class="activeId === item.id ? 'font-medium bg-elevated' : 'hover:bg-elevated/50'"
               >
                 {{ item.text }}
               </button>

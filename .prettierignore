@@ -1,0 +1,2 @@
+# Prettier breaks the code samples: it lowercases <Button> in html fences and moves [!code highlight] comments
+content/examples
