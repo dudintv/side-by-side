@@ -11,7 +11,7 @@ const filtered = computed(() => {
 })
 
 const sortedAndFiltered = computed(() => {
-  return filtered.sort((a, b) => a.price - b.price);
+  return filtered.value.toSorted((a, b) => a.price - b.price);
 })
 </script>
 
