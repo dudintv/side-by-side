@@ -8,6 +8,11 @@ const route = useRoute();
 const { data: page } = await useAsyncData(`topic-${route.params.topic}`, () =>
   queryCollection('topics').path(`/topics/${route.params.topic}`).first()
 );
+
+if (!page.value) {
+  throw createError({ statusCode: 404, statusMessage: 'Topic not found', fatal: true });
+}
+
 const { data: examples } = await useAsyncData(`examples-${route.params.topic}`, () => {
   return queryCollection('examples').where('path', 'LIKE', `/examples/${route.params.topic}/%`).all();
 });
@@ -79,8 +84,11 @@ definePageMeta({
   <div class="overflow-x-auto">
     <ContentRenderer v-if="page" :value="page" :data="examplesData" class="w-full" />
 
-    <Teleport to="#toc-teleport">
-      <TopicTOC v-if="page" :page="page" />
-    </Teleport>
+    <!-- Nuxt can't server-render teleports into the app itself, that causes a hydration mismatch -->
+    <ClientOnly>
+      <Teleport to="#toc-teleport">
+        <TopicTOC v-if="page" :page="page" />
+      </Teleport>
+    </ClientOnly>
   </div>
 </template>

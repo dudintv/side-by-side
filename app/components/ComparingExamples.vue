@@ -8,7 +8,7 @@ const { currentFrameworks, currentFrameworksAmount, frameworks } = useSettings()
 <template>
   <div class="mt-6 mb-12 comparing w-full overflow-x-scroll">
     <div
-      class="example-root grid gap-4 md:gap-8 ml:gap-12 w-full"
+      class="example-root grid gap-4 md:gap-8 lg:gap-12 w-full"
       :style="`grid-template-columns: repeat(${currentFrameworksAmount}, 1fr);`"
     >
       <template v-for="(frameworkName, i) in currentFrameworks" :key="frameworkName">

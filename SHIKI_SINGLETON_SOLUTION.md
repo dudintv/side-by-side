@@ -32,9 +32,9 @@ Created a composable (`app/composables/useShiki.ts`) that ensures only ONE Shiki
    ```ts
    import { highlightCode } from '~/composables/useShiki';
 
-   onMounted(async () => {
-     htmlCode.value = await highlightCode(code, language, meta);
-   });
+   const { data: htmlCode } = await useAsyncData(`code-${hash([code, language, meta])}`, () =>
+     highlightCode(code, language, meta)
+   );
    ```
 
 ### Benefits
@@ -55,7 +55,8 @@ Created a composable (`app/composables/useShiki.ts`) that ensures only ONE Shiki
 2. **Updated**: `app/components/content/ProsePre.vue`
    - Removed top-level `await createHighlighter()`
    - Now uses `highlightCode()` from composable
-   - Shows loading state during first highlight
+   - Highlights during SSR; the client reuses the result from the payload
+   - Falls back to plain code if highlighting fails
 
 ### Performance Comparison
 
@@ -78,7 +79,7 @@ We tried Option 1 (Nuxt Content's built-in highlighting) but it didn't work beca
 3. **Cache Issues**: Nuxt Content caches parsed files, preventing server-side processing hooks from firing
 
 The singleton approach gives us:
-- Client-side flexibility for interactive features
+- Highlighted code in the server-rendered HTML, with interactive features added on the client
 - Efficient resource usage (one instance)
 - Full control over highlighting logic
 - Compatibility with existing code

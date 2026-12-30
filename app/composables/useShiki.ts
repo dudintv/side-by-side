@@ -1,13 +1,4 @@
-import { createHighlighter, type Highlighter } from 'shiki';
-import {
-  transformerMetaHighlight,
-  transformerMetaWordHighlight,
-  transformerNotationHighlight,
-  transformerNotationErrorLevel,
-  transformerRenderIndentGuides,
-  transformerNotationFocus,
-  transformerRemoveLineBreak,
-} from '@shikijs/transformers';
+import type { Highlighter } from 'shiki';
 
 // Singleton instance
 let highlighterInstance: Highlighter | null = null;
@@ -28,14 +19,18 @@ export async function useShiki(): Promise<Highlighter> {
     return highlighterPromise;
   }
 
-  // Create new instance
-  highlighterPromise = createHighlighter({
-    themes: ['vitesse-dark', 'vitesse-light'],
-    langs: ['javascript', 'typescript', 'jsx', 'tsx', 'vue', 'xml', 'html'],
-  }).then((highlighter) => {
-    highlighterInstance = highlighter;
-    return highlighter;
-  });
+  // Create new instance. Shiki is imported dynamically to keep it out of the initial client bundle
+  highlighterPromise = import('shiki')
+    .then(({ createHighlighter }) =>
+      createHighlighter({
+        themes: ['vitesse-dark', 'vitesse-light'],
+        langs: ['javascript', 'typescript', 'jsx', 'tsx', 'vue', 'xml', 'html'],
+      })
+    )
+    .then((highlighter) => {
+      highlighterInstance = highlighter;
+      return highlighter;
+    });
 
   return highlighterPromise;
 }
@@ -43,12 +38,19 @@ export async function useShiki(): Promise<Highlighter> {
 /**
  * Highlight code using the singleton Shiki instance
  */
-export async function highlightCode(
-  code: string,
-  lang: string,
-  meta?: string
-): Promise<string> {
-  const highlighter = await useShiki();
+export async function highlightCode(code: string, lang: string, meta?: string): Promise<string> {
+  const [
+    highlighter,
+    {
+      transformerMetaHighlight,
+      transformerMetaWordHighlight,
+      transformerNotationHighlight,
+      transformerNotationErrorLevel,
+      transformerNotationFocus,
+      transformerRenderIndentGuides,
+      transformerRemoveLineBreak,
+    },
+  ] = await Promise.all([useShiki(), import('@shikijs/transformers')]);
 
   return highlighter.codeToHtml(code.trim(), {
     lang,
