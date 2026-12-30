@@ -165,3 +165,59 @@ pre {
     }
   }
 }
+
+/* INTERACTIVE ILLUSTRATIONS: controls -> code -> result, connected by wires with moving dots */
+
+.illustration {
+  @apply relative flex flex-col items-center max-w-lg mt-8 mb-16;
+
+  .illustration-toggle {
+    @apply absolute right-0 -top-8 xs:top-0 cursor-pointer;
+  }
+
+  .controls {
+    @apply flex gap-2 min-[360px]:gap-4 xs:gap-10;
+  }
+  .control {
+    @apply flex flex-col items-center min-w-0;
+  }
+  .control-name {
+    @apply mx-auto mb-1 font-mono text-xs text-muted;
+  }
+  .control-field {
+    @apply flex items-center h-7;
+  }
+
+  .option {
+    @apply relative cursor-pointer has-focus-visible:ring-2 has-focus-visible:ring-primary;
+
+    input {
+      @apply absolute inset-0 opacity-0 cursor-pointer;
+    }
+  }
+  .option-text {
+    @apply px-1.5 py-1 text-xs rounded-md border border-accented text-muted transition-colors;
+    @apply has-checked:bg-amber-300/50 dark:has-checked:bg-amber-700/50 has-checked:border-amber-500 has-checked:text-highlighted;
+  }
+  .option-color {
+    @apply size-5 rounded-full has-checked:outline-2 outline-offset-2 outline-amber-500;
+  }
+
+  .code-row {
+    @apply relative w-full h-14 shrink-0 px-2 xs:px-3 flex flex-col items-center justify-center;
+    @apply font-mono text-[11px] xs:text-xs sm:text-sm rounded-2xl border border-accented bg-elevated/50;
+  }
+
+  .wire {
+    @apply relative w-px h-6.5 mt-1.5 bg-accented;
+  }
+  .dot {
+    @apply absolute -left-1 -top-1 size-2.25 rounded-full bg-amber-500 opacity-0;
+  }
+}
+
+@keyframes illustration-flash {
+  from {
+    background-color: --alpha(var(--color-amber-500) / 60%);
+  }
+}
