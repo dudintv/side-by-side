@@ -85,6 +85,7 @@ Framework types in `app/types/index.ts`:
 ### Example Display Components
 - `MainExamples.vue`: Displays primary examples with tab navigation between variants
 - `TopicExamples.vue`: Displays sub-topic examples (requires `:topic` prop matching sub-topic name)
+- `PropsIllustration.vue`: Interactive illustration, placed directly in `content/topics/02.props.md`; its demo plays once when visible
 - `ComparingExamples.vue`: Core layout that creates side-by-side grid based on selected frameworks
 - `MainExamples` and `TopicExamples` hardcode the lookup keys (`['react.19.functional']`, `['vue.3_5.composition']`) in React, Vue order. `ComparingExamples` matches them to `currentFrameworks` by index, so both orders must stay in sync
 
@@ -105,6 +106,7 @@ Framework types in `app/types/index.ts`:
 - Custom styles in `app/assets/css/main.css` (Tailwind CSS 4 `@theme`, prose, Shiki)
 - Nuxt Content's own highlighting is disabled in `nuxt.config.ts` (`highlight: false`) in favor of `ProsePre.vue`
 - Prose overrides live in `app/components/content/` (`ProseA`, `ProsePre`, `ProseUl`); `ProseA` opens every link in a new tab
+- A running dev server doesn't generate Tailwind classes from newly added files until `main.css` is rebuilt: `touch app/assets/css/main.css` or restart it
 - Nuxt UI theme overrides are in `app/app.config.ts`
 - Google Analytics via `nuxt-gtag`, enabled only in production builds
 
