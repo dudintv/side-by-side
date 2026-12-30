@@ -13,4 +13,6 @@ This site provides practical code examples following professional Best Practices
 - Learn new frameworks by seeing familiar concepts side-by-side
 - Make informed decisions when choosing a framework
 
-**Disclaimer:** All code examples intentionally **omit import statements** to keep them concise and focused on the core implementation. _In real applications, you'll need to add the appropriate imports for components, hooks, composables, and other dependencies used in each example._
+#### ✂️ Examples skip `import` lines to stay short. Add them in your own code.
+
+<TopicExamples :examples='other' :topic="omitted-imports"></TopicExamples>

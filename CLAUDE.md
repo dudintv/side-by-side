@@ -56,9 +56,9 @@ content/examples/
   <TopicExamples :examples='other' :topic="static-state"></TopicExamples>
   ```
 - Every sub-topic needs both a React and a Vue file: `TopicExamples` renders nothing if either is missing
-- Examples omit import statements (stated on the home page)
+- Examples omit import statements. The home page shows this with its own example in `content/examples/home/omitted-imports/`, loaded by `app/pages/index.vue`
 - Fence meta highlights words: ` ```jsx /message/ /setMessage/ `. Hovering a highlighted word animates the same word in both columns, so highlight matching names in each framework
-- `// [!code highlight]` highlights a line
+- `// [!code highlight]` highlights a line; `// [!code omitted]` dims it and strikes it through and adds an "omitted" label with an eye-off icon
 
 ### Framework Configuration
 Framework settings are centralized in `app/composables/useSettings.ts`:

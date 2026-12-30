@@ -125,6 +125,29 @@ pre {
     .line {
       @apply block min-h-4 hover:bg-amber-500/10 -mx-6 px-6;
     }
+
+    /* Code marked with `[!code omitted]` */
+    .omitted {
+      @apply line-through decoration-current/40;
+
+      > span {
+        @apply opacity-50;
+      }
+
+      /* Highlighted words are inline-block, so they don't inherit the decoration */
+      .highlighted-word {
+        @apply line-through decoration-current/40;
+      }
+
+      /* Label with the Lucide "eye-off" icon; inline-block keeps it from being struck through */
+      &::after {
+        @apply inline-block ml-3 pl-5 text-xs bg-no-repeat bg-left;
+        content: 'omitted';
+        color: #888;
+        background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cg fill=%22none%22 stroke=%22%23888%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%222%22%3E%3Cpath d=%22M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575a1 1 0 0 1 0 .696a10.8 10.8 0 0 1-1.444 2.49m-6.41-.679a3 3 0 0 1-4.242-4.242%22/%3E%3Cpath d=%22M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151a1 1 0 0 1 0-.696a10.75 10.75 0 0 1 4.446-5.143M2 2l20 20%22/%3E%3C/g%3E%3C/svg%3E');
+        background-size: 1rem;
+      }
+    }
   }
 }
 

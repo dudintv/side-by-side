@@ -47,6 +47,7 @@ export async function highlightCode(code: string, lang: string, meta?: string): 
       transformerNotationHighlight,
       transformerNotationErrorLevel,
       transformerNotationFocus,
+      transformerNotationMap,
       transformerRenderIndentGuides,
       transformerRemoveLineBreak,
     },
@@ -65,6 +66,8 @@ export async function highlightCode(code: string, lang: string, meta?: string): 
       transformerNotationHighlight(),
       transformerNotationErrorLevel(),
       transformerNotationFocus(),
+      // `[!code omitted]` marks code that is left out of the examples, see `.omitted` in main.css
+      transformerNotationMap({ classMap: { omitted: 'omitted' } }),
       transformerRenderIndentGuides(),
       transformerRemoveLineBreak(),
     ],
