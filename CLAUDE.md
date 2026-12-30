@@ -85,7 +85,7 @@ Framework types in `app/types/index.ts`:
 ### Example Display Components
 - `MainExamples.vue`: Displays primary examples with tab navigation between variants
 - `TopicExamples.vue`: Displays sub-topic examples (requires `:topic` prop matching sub-topic name)
-- `PropsIllustration.vue`, `ComputedIllustration.vue`: Interactive illustrations placed directly in topic markdown. They share `useIllustration.ts` (demo that plays once when visible, moving dots) and the `.illustration` styles in `main.css`; reuse both for new topics
+- `PropsIllustration.vue`, `ComputedIllustration.vue`, `SlotIllustration.vue`: Interactive illustrations placed directly in topic markdown. They share `useIllustration.ts` (demo that plays once when visible, moving dots) and the `.illustration` styles in `main.css`; reuse both for new topics
 - `ComparingExamples.vue`: Core layout that creates side-by-side grid based on selected frameworks
 - `MainExamples` and `TopicExamples` hardcode the lookup keys (`['react.19.functional']`, `['vue.3_5.composition']`) in React, Vue order. `ComparingExamples` matches them to `currentFrameworks` by index, so both orders must stay in sync
 
