@@ -4,8 +4,6 @@ Vue provides `v-model` as a dedicated syntax for two-way binding. Instead of wri
 
 ```vue /message/
 <script setup lang="ts">
-import { ref } from 'vue';
-
 const message = ref('');
 </script>
 

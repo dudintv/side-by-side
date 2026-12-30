@@ -1,7 +1,5 @@
 ```vue /title/ /isPublished/ /publishedAt/
 <script setup lang="ts">
-import { defineProps } from 'vue';
-
 const { title, publishedAt, isPublished } = defineProps<{
   title: string;
   isPublished?: boolean;

@@ -1,6 +1,5 @@
 ```vue /isDarkMode/
 <script setup>
-import { ref, computed } from 'vue';
 const userPreferences = ref({
   theme: 'light', // default theme
 });
@@ -20,7 +19,7 @@ const isDarkMode = computed({
     <label>
       <input type="checkbox" v-model="isDarkMode" />
       Enable Dark Mode
-      </label>
+    </label>
     <p>Theme: {{ userPreferences.theme }}</p>
   </div>
 </template>

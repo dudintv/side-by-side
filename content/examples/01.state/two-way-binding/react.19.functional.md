@@ -3,8 +3,6 @@ You store the input value in state using `useState()`. You set the input's value
 The cycle: input changes → `onChange` fires → state updates → component re-renders → input displays new value.
 
 ```jsx /message/ /setMessage/
-import React, { useState } from 'react';
-
 export default function () {
   const [message, setMessage] = useState('');
 
